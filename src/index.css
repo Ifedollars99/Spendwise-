@@ -1,0 +1,302 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --canvas: #f4f2ed;
+  --surface: #ffffff;
+  --surface-2: #faf9f5;
+  --surface-3: #f0eee8;
+  --ink: #14231e;
+  --ink-2: #2c3a34;
+  --muted: #69746f;
+  --subtle: #919a95;
+  --line: #e7e4dc;
+  --line-strong: #d8d4ca;
+  --brand: #1b5e4b;
+  --brand-strong: #123f32;
+  --brand-soft: #e5f2ec;
+  --brand-soft-2: #cfe9de;
+  --positive: #187a56;
+  --positive-soft: #e4f4ec;
+  --negative: #c05643;
+  --negative-soft: #fbece8;
+  --warning: #a87424;
+  --warning-soft: #faf1df;
+  --focus: #278365;
+  --sidebar-active-bg: #15372b;
+  --sidebar-active-fg: #f8f6f0;
+  --hero: #13271f;
+  --hero-muted: #a8b9b0;
+  --elevation-card: 0 1px 2px rgba(18, 35, 29, 0.03), 0 16px 40px -30px rgba(18, 35, 29, 0.22);
+  --elevation-card-hover: 0 2px 3px rgba(18, 35, 29, 0.04), 0 22px 48px -28px rgba(18, 35, 29, 0.24);
+  --chart-grid: #eae7df;
+  --chart-text: #8a948f;
+  --chart-cursor: rgba(20, 35, 30, 0.04);
+}
+
+.dark {
+  --canvas: #0a100e;
+  --surface: #111815;
+  --surface-2: #141d19;
+  --surface-3: #1a2520;
+  --ink: #f1f5f2;
+  --ink-2: #d3ddd7;
+  --muted: #96a39c;
+  --subtle: #75837c;
+  --line: #202c26;
+  --line-strong: #2d3b34;
+  --brand: #8cd8b6;
+  --brand-strong: #afe7cf;
+  --brand-soft: #16291f;
+  --brand-soft-2: #1e3b2e;
+  --positive: #70d1a7;
+  --positive-soft: #13291f;
+  --negative: #ef9481;
+  --negative-soft: #2e1d19;
+  --warning: #e3b464;
+  --warning-soft: #2a2216;
+  --focus: #7bd3ae;
+  --sidebar-active-bg: #a7e3c6;
+  --sidebar-active-fg: #0c1d16;
+  --hero: #15251f;
+  --hero-muted: #9db0a6;
+  --elevation-card: 0 1px 2px rgba(0, 0, 0, 0.22), 0 18px 42px -28px rgba(0, 0, 0, 0.7);
+  --elevation-card-hover: 0 2px 4px rgba(0, 0, 0, 0.25), 0 26px 52px -28px rgba(0, 0, 0, 0.8);
+  --chart-grid: #202c26;
+  --chart-text: #84918a;
+  --chart-cursor: rgba(255, 255, 255, 0.04);
+}
+
+@theme inline {
+  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Instrument Serif', ui-serif, Georgia, serif;
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-soft-2: var(--brand-soft-2);
+  --color-positive: var(--positive);
+  --color-positive-soft: var(--positive-soft);
+  --color-negative: var(--negative);
+  --color-negative-soft: var(--negative-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-focus: var(--focus);
+  --color-hero: var(--hero);
+  --color-hero-muted: var(--hero-muted);
+
+  --shadow-card: var(--elevation-card);
+  --shadow-card-hover: var(--elevation-card-hover);
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-feature-settings: 'ss01' on, 'cv11' on;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--brand-soft-2);
+    color: var(--ink);
+  }
+}
+
+@layer components {
+  .eyebrow {
+    color: var(--muted);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .numeric {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    background: var(--surface-3);
+  }
+
+  .skeleton::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.48), transparent);
+    animation: shimmer 1.6s infinite;
+  }
+
+  .dark .skeleton::after {
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.045), transparent);
+  }
+
+  .scrollbar-subtle {
+    scrollbar-color: var(--line-strong) transparent;
+    scrollbar-width: thin;
+  }
+
+  .scrollbar-subtle::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-subtle::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: var(--line-strong);
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0.5;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0.5;
+    transform: translateX(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.2s ease-out both;
+}
+
+.animate-rise {
+  animation: rise-in 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slide-in-left {
+  animation: slide-in-left 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-toast-in {
+  animation: toast-in 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

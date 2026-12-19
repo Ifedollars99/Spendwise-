@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="SpendWise gives you a clearer view of your spending, savings and recurring bills."
+    />
+    <meta name="theme-color" content="#f4f2ed" />
+    <title>SpendWise — Personal finance, in focus</title>
+    <script>
+      ;(() => {
+        try {
+          const raw = localStorage.getItem('spendwise:preferences')
+          const preferences = raw ? JSON.parse(raw) : null
+          if (preferences?.theme === 'dark') {
+            document.documentElement.classList.add('dark')
+            document.documentElement.style.colorScheme = 'dark'
+          }
+        } catch {
+          // Preferences are optional during the first paint.
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
